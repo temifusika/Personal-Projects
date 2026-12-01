@@ -13,6 +13,14 @@ const hits = new Map(); // per-instance rate limit
 const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nl = (s) => esc(s).replace(/\r?\n/g, "<br>");
 
+function toText(html) {
+  return html.replace(/<head[\s\S]*?<\/head>/i, "").replace(/<div style="display:none[\s\S]*?<\/div>/i, "")
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (m, href, t) => { const label = t.replace(/<[^>]+>/g, "").trim(); return href.startsWith("mailto:") || label === href.replace(/^https?:\/\//, "") ? label : `${label} (${href})`; })
+    .replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|tr|h1|table)>/gi, "\n").replace(/<img[^>]*>/gi, "").replace(/<[^>]+>/g, "")
+    .replace(/&rarr;/g, "→").replace(/&nbsp;/g, " ").replace(/&middot;|·/g, "·").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter((l, i, arr) => l || (arr[i - 1] || "")).join("\n").trim();
+}
+
 function shell({ banner, preheader, body }) {
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -116,6 +124,8 @@ module.exports = async (req, res) => {
     emails = enquiryEmails({ name, email, type, message });
   }
 
+  // every email also carries a plain-text version, which spam filters expect
+  emails = emails.map((e) => ({ ...e, text: toText(e.html), headers: { "X-Entity-Ref-ID": String(Date.now()) + Math.random().toString(36).slice(2, 8) } }));
   try {
     const r = await fetch("https://api.resend.com/emails/batch", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(emails) });
     if (!r.ok) { console.error("resend", r.status, await r.text()); return res.status(502).json({ ok: false }); }
