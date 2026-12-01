@@ -274,7 +274,7 @@ nav.top .btn { padding: 11px 20px; font-size: 13px; }
 .form .types input:checked + span { background: var(--snow); color: var(--n0); border-color: var(--snow); }
 .form input[type=text], .form input[type=email], .form textarea { width: 100%; padding: 15px 16px; border-radius: 14px; border: 1px solid rgba(238,246,249,.18); background: rgba(3,11,20,.5); outline: none; }
 .form input:focus, .form textarea:focus { border-color: var(--ice); }
-.form textarea { grid-column: 1 / -1; min-height: 120px; resize: vertical; }
+.form textarea { grid-column: 1 / -1; min-height: 190px; resize: vertical; line-height: 1.55; }
 .form .btn { grid-column: 1 / -1; justify-content: center; }
 .form .sent { grid-column: 1 / -1; display: none; color: var(--peach); }
 @media (max-width: 900px) { .ct-grid { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; } .ig { width: 100%; } .magnet { width: 150px; height: 150px; } }
@@ -704,6 +704,24 @@ function reveals() {
   gsap.from(".ft-name", { yPercent: 40, opacity: 0, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: "footer", start: "top 85%" } });
   gsap.fromTo("footer .arcwrap", { y: "30vh" }, { y: 0, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: true } });
 }
+
+/* ---------- each enquiry type pre-fills an editable starting message ---------- */
+const TPL = {
+  "Collaboration": "Hi Sheilah,\n\nI'd love to collaborate with you. I'm reaching out from …\n\nWhat I have in mind:\nTimeline:\nBudget (if known):\n\nLooking forward to hearing from you.",
+  "Business": "Hi Sheilah,\n\nI'm getting in touch about a business opportunity. A little about us: …\n\nWhat we're proposing:\nBest way and time to reach me:\n\nKind regards,",
+  "Ayo Luxury Scents": "Hi Sheilah,\n\nI'm interested in Ayo Luxury Scents and would love to know more about …\n(e.g. the launch date, the fragrances, gifting, stockists or wholesale)\n\nThank you!",
+  "Networking": "Hi Sheilah,\n\nIt would be great to connect. I'm … and I work in …\n\nI'd love to chat about …\n\nBest wishes,"
+};
+(() => {
+  const ta = $("#ctmsg"); let last = "";
+  const fill = (t) => { if (!ta.value.trim() || ta.value === last) { ta.value = TPL[t] || ""; last = ta.value; gsap.fromTo(ta, { opacity: 0.3 }, { opacity: 1, duration: 0.5 }); } };
+  $$('#ctf input[name="t"]').forEach((r) => r.addEventListener("change", () => fill(r.value)));
+  fill((document.querySelector('#ctf input[name="t"]:checked') || {}).value);
+  $("#ctf").addEventListener("reset", () => setTimeout(() => { last = ""; fill((document.querySelector('#ctf input[name="t"]:checked') || {}).value); }, 0));
+  // don't send the template untouched
+  ta.addEventListener("input", () => ta.setCustomValidity(""));
+  $("#ctf").addEventListener("submit", () => ta.setCustomValidity(ta.value.trim() === (TPL[(document.querySelector('#ctf input[name="t"]:checked') || {}).value] || "").trim() ? "Add a few words of your own to the message first." : ""), true);
+})();
 
 /* ---------- forms deliver straight to me@sheilahayo.com via Web3Forms ---------- */
 function sendForm(data) {
