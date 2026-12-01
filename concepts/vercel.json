@@ -1,0 +1,15 @@
+{
+  "routes": [
+    {
+      "src": "/sheilah-ayo/(.*)",
+      "missing": [{ "type": "host", "value": "(?:www\\.)?sheilahayo\\.com" }],
+      "headers": { "X-Robots-Tag": "noindex" },
+      "continue": true
+    },
+    {
+      "src": "/(.*)",
+      "has": [{ "type": "host", "value": "(?:www\\.)?sheilahayo\\.com" }],
+      "dest": "/sheilah-ayo/$1"
+    }
+  ]
+}
