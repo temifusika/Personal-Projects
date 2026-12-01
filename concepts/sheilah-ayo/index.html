@@ -252,6 +252,90 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
 .concept { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 45; padding: 8px 15px; border-radius: 999px; background: rgba(14,22,38,.88); color: rgba(247,242,234,.75); font-size: 12px; white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); }
 .concept b { color: var(--ivory); }
 @media (max-width: 760px) { .concept { font-size: 10.5px; padding: 7px 12px; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; } }
+/* ================= WOW LAYER: colour + motion ================= */
+:root { --coral: #ff6b4a; --rose: #ff4f8b; --violet: #7b4dff; --sky: #5ec8ff; --sun: #ffc857; --dawn: linear-gradient(100deg, #ffc857 0%, #ff6b4a 30%, #ff4f8b 58%, #7b4dff 100%); }
+.dawn { background: var(--dawn); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+/* hero sky */
+#hero { background: #fbeee0; }
+.sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #ffd9c2 0%, #ffe9dc 38%, #f7f2ea 72%); }
+.sky::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(30% 34% at 78% 38%, rgba(255,107,74,.45), transparent 70%), radial-gradient(28% 30% at 92% 70%, rgba(123,77,255,.32), transparent 70%), radial-gradient(26% 30% at 60% 15%, rgba(255,200,87,.5), transparent 70%), radial-gradient(30% 34% at 15% 85%, rgba(255,79,139,.22), transparent 70%); animation: skyshift 18s ease-in-out infinite alternate; }
+@keyframes skyshift { 0% { transform: translate3d(0,0,0) rotate(0deg); } 100% { transform: translate3d(-4%,3%,0) rotate(6deg); } }
+.cloud { position: absolute; z-index: 1; opacity: .9; filter: blur(.5px); will-change: transform; pointer-events: none; }
+.cloud svg { width: 100%; height: auto; display: block; }
+#hero .wrap { z-index: 2; }
+/* particle name */
+.h-name { position: relative; }
+.h-name.fx .ln > span { color: transparent; }
+.h-name.fx .ln > span.it { color: transparent; }
+#namefx { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 2; }
+/* glare + clouds over the glass */
+.win .glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(40% 30% at var(--gx, 30%) var(--gy, 20%), rgba(255,255,255,.55), transparent 70%); mix-blend-mode: soft-light; transition: opacity .4s; }
+.pclouds { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.pclouds i { position: absolute; width: 70%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.75), rgba(255,255,255,0)); filter: blur(6px); }
+/* floating luggage tags */
+.tag { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 10px; border-radius: 10px; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .06em; box-shadow: 0 18px 30px -14px rgba(60,20,40,.45); white-space: nowrap; will-change: transform; }
+.tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.95); box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); }
+.tag.t1 { background: var(--coral); top: 8%; right: -8%; }
+.tag.t2 { background: var(--violet); top: 40%; right: -14%; }
+.tag.t3 { background: var(--rose); bottom: 26%; left: -16%; }
+.tag.t4 { background: #1aa6a6; top: 22%; left: -12%; }
+.h-tag { background: linear-gradient(135deg, var(--navy), #2a1f52); }
+/* plane cursor */
+.pc { position: fixed; left: 0; top: 0; z-index: 200; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; color: var(--rose); will-change: transform; mix-blend-mode: multiply; }
+#trail { position: fixed; inset: 0; z-index: 199; pointer-events: none; }
+@media (hover: none), (max-width: 900px) { .pc, #trail { display: none; } }
+/* marquee band */
+.band { position: relative; z-index: 3; background: var(--dawn); color: #fff; overflow: hidden; padding: 22px 0; transform: rotate(-1.6deg) scale(1.04); margin: -24px 0 -10px; box-shadow: 0 20px 50px -20px rgba(123,77,255,.5); }
+.band .tr { display: inline-flex; gap: 46px; white-space: nowrap; align-items: center; will-change: transform; font-family: var(--serif); font-size: clamp(34px, 4.4vw, 68px); line-height: 1; font-weight: 300; }
+.band .tr span:nth-child(even) { font-style: italic; }
+.band .tr b { font-family: var(--sans); font-size: .4em; font-weight: 700; }
+/* boarding pass prints out of a kiosk */
+.kiosk { position: relative; padding-top: 30px; }
+.kiosk .slot { position: relative; z-index: 3; height: 34px; border-radius: 14px; background: linear-gradient(180deg, #1b2540, #0e1626); box-shadow: inset 0 -6px 10px rgba(0,0,0,.5), 0 20px 30px -20px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; color: var(--gold2); }
+.kiosk .slot::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 6px; height: 4px; border-radius: 2px; background: #05080f; }
+.kiosk .slot i { width: 8px; height: 8px; border-radius: 50%; background: #3be38a; box-shadow: 0 0 10px #3be38a; animation: blink 1.2s infinite; }
+.kiosk .paperwrap { position: relative; z-index: 2; margin: -10px 14px 0; overflow: hidden; padding: 10px 6px 40px; }
+.pass { transform: none; }
+.pass .stub { background: linear-gradient(160deg, var(--coral), var(--rose) 50%, var(--violet)); }
+.pass .rt strong { background: var(--dawn); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* journey: night to sunrise */
+#journey { background: linear-gradient(180deg, var(--jtop, #0e1626) 0%, var(--jbot, #16213a) 100%); transition: none; }
+.stars { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .2; } }
+.jr-pin > * { position: relative; z-index: 1; }
+.sunrise { position: absolute; left: 82%; bottom: -70vh; width: 110vh; height: 110vh; margin-left: -55vh; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,87,.9) 0%, rgba(255,107,74,.55) 30%, rgba(255,79,139,.25) 55%, transparent 70%); pointer-events: none; z-index: 0; opacity: 0; will-change: transform, opacity; }
+.jr-plane { color: #fff; filter: drop-shadow(0 0 12px rgba(255,200,87,.9)); }
+.jr-route path.done { stroke: url(#jgrad); stroke-width: 3; }
+.stop h3 em { background: var(--dawn); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stop:nth-child(5) h3 em { background: linear-gradient(100deg, #fff1c9, #ffd27a 60%, #ffe3ec); -webkit-background-clip: text; background-clip: text; }
+.stop:nth-child(5) p { color: rgba(255,255,255,.88); }
+/* scents: iridescent halo + hold-to-join */
+.iris { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 0deg, #ffc857, #ff6b4a, #ff4f8b, #7b4dff, #5ec8ff, #3be3b8, #ffc857); filter: blur(46px); opacity: .55; animation: spin 14s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.halo { z-index: 1; } .bottle { z-index: 2; }
+.hold { position: relative; overflow: hidden; isolation: isolate; }
+.hold .fill { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #ffc857, #ff6b4a, #ff4f8b); transform: scaleX(0); transform-origin: left; }
+#burst { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+/* gallery windows: tilt and glare */
+#gallery { background: radial-gradient(60% 50% at 20% 30%, rgba(255,107,74,.12), transparent 70%), radial-gradient(50% 50% at 85% 70%, rgba(123,77,255,.12), transparent 70%), var(--ivory); }
+.row .win { transform-style: preserve-3d; transition: transform .6s var(--out); }
+.cabin { background: linear-gradient(180deg, #fbe7dc 0%, #efe0f3 100%); }
+/* connect: living blobs */
+#connect { isolation: isolate; }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; z-index: -1; will-change: transform; }
+.blob.b1 { width: 46vw; height: 46vw; background: var(--violet); left: -10vw; top: -10vw; }
+.blob.b2 { width: 40vw; height: 40vw; background: var(--rose); right: -12vw; bottom: -14vw; }
+.blob.b3 { width: 26vw; height: 26vw; background: var(--coral); left: 40vw; top: 30%; opacity: .35; }
+.ct-grid h2 em { background: var(--dawn); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* footer */
+.ft-name { background: linear-gradient(100deg, #f7f2ea 0%, #f7f2ea 30%, #ffc857 45%, #ff6b4a 55%, #ff4f8b 65%, #7b4dff 75%, #f7f2ea 90%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 8s linear infinite; }
+.ft-name em { color: transparent; }
+@keyframes sheen { to { background-position: -250% 0; } }
+.h2 .it, .sc-grid h2 em { background: var(--dawn); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fm-q em { background: none; color: inherit; } .fm-q em .w { background: var(--dawn); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+.fm-q em .w:nth-child(2) { background-position: 50% 0; } .fm-q em .w:nth-child(3) { background-position: 100% 0; }
+@media (max-width: 900px) { .tag.t1 { right: -4%; } .tag.t2 { right: -6%; } .tag.t3 { left: -6%; } .tag.t4 { left: -4%; } .band { padding: 16px 0; } }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
 .ab-grid > *, .ct-grid > *, .sc-grid > *, .fm-grid > *, .hx > * { min-width: 0; }
 </style>
@@ -279,6 +363,10 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
 
 <!-- ============ HERO ============ -->
 <section id="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="cloud" data-s="0.5" style="width:220px;top:16%;left:-240px"><svg viewBox="0 0 200 80"><path d="M30 70h140a26 26 0 0 0 0-52 34 34 0 0 0-62-10A28 28 0 0 0 60 26a22 22 0 0 0-30 44z" fill="#fff"/></svg></div>
+  <div class="cloud" data-s="0.8" style="width:340px;top:62%;left:-360px;opacity:.75"><svg viewBox="0 0 200 80"><path d="M30 70h140a26 26 0 0 0 0-52 34 34 0 0 0-62-10A28 28 0 0 0 60 26a22 22 0 0 0-30 44z" fill="#fff"/></svg></div>
+  <div class="cloud" data-s="0.35" style="width:160px;top:34%;left:-180px;opacity:.6"><svg viewBox="0 0 200 80"><path d="M30 70h140a26 26 0 0 0 0-52 34 34 0 0 0-62-10A28 28 0 0 0 60 26a22 22 0 0 0-30 44z" fill="#fff"/></svg></div>
   <div class="wrap hx">
     <div>
       <div class="h-kick mono"><span>Aviation</span><span>Travel & Tourism</span><span>Entrepreneurship</span></div>
@@ -291,23 +379,27 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
       <div class="h-cta"><a class="pill" href="#connect">Work with Sheilah</a><a class="pill ghost" href="#scents">Ayo Luxury Scents</a></div>
     </div>
     <div class="win h-win" id="hwin">
-      <div class="pane"><div class="shade"></div><img src="img/walk.jpg" width="1170" height="1560" alt="Sheilah Ayo walking in a black dress, carrying a blazer" fetchpriority="high"></div>
+      <div class="pane"><div class="shade"></div><img src="img/walk.jpg" width="1170" height="1560" alt="Sheilah Ayo walking in a black dress, carrying a blazer" fetchpriority="high"><div class="pclouds"><i></i><i></i><i></i></div><div class="glare"></div></div>
+      <span class="tag t1">✈ EBB → Anywhere</span><span class="tag t2">Cabin crew trained</span><span class="tag t3">Founder · Ayo Scents</span><span class="tag t4">Travel & Tourism</span>
       <div class="h-tag"><span class="mono">Seat</span><b>1A · Window</b></div>
     </div>
   </div>
 </section>
 
+<div class="band" aria-hidden="true"><div class="tr" id="band"><span>Aviation</span><b>✦</b><span>Travel & Tourism</span><b>✦</b><span>Cabin Crew</span><b>✦</b><span>Entrepreneurship</span><b>✦</b><span>Ayo Luxury Scents</span><b>✦</b><span>Kampala</span><b>✦</b></div></div>
+
 <!-- ============ ABOUT / BOARDING PASS ============ -->
 <section id="about">
   <div class="wrap ab-grid">
-    <div class="pass rv" id="pass">
+    <div class="kiosk rv"><div class="slot"><span class="mono">Printing boarding pass</span><i></i></div><div class="paperwrap">
+    <div class="pass" id="pass">
       <div class="main">
         <div class="air"><b>Sheilah Ayo</b><span class="mono">Boarding pass</span></div>
         <div class="rt"><div><strong>EBB</strong><small>Kampala, Uganda</small></div><i></i><div style="text-align:right"><strong>ANY</strong><small>Wherever she's needed</small></div></div>
         <div class="fields"><div><span>Passenger</span><b>S. Ayo</b></div><div><span>Class</span><b>First</b></div><div><span>Seat</span><b>1A</b></div><div><span>Gate</span><b>Open</b></div></div>
       </div>
       <div class="stub"><span>Trained in</span><b>Cabin Crew</b><span>Studied</span><b>Travel & Tourism</b><span>Founder</span><b>Ayo Scents</b><div class="bar"></div></div>
-    </div>
+    </div></div></div>
     <div class="ab-text">
       <p class="mono rv" style="color:var(--gold)">About Sheilah</p>
       <p class="big rv">An aviation and tourism enthusiast from Kampala, with an academic background in aviation, cabin crew studies, and travel and tourism.</p>
@@ -319,6 +411,7 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
 
 <!-- ============ JOURNEY / FLIGHT PATH ============ -->
 <section id="journey">
+  <div class="stars" id="stars" aria-hidden="true"></div><div class="sunrise" id="sunrise" aria-hidden="true"></div>
   <div class="jr-pin">
     <div class="jr-head">
       <div><p class="mono">Flight path</p><h2 class="h2">The <span class="it">journey</span> so far</h2></div>
@@ -326,7 +419,7 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
     </div>
     <div class="jr-stage">
       <div class="jr-track" id="jrtrack">
-        <div class="jr-route"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0,60 C150,46 300,74 500,60 S850,46 1000,60"/><defs><clipPath id="jrclip"><rect id="jrcr" x="0" y="0" width="0" height="120"/></clipPath></defs><path class="done" id="jrdone" clip-path="url(#jrclip)" d="M0,60 C150,46 300,74 500,60 S850,46 1000,60"/></svg></div>
+        <div class="jr-route"><svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0,60 C150,46 300,74 500,60 S850,46 1000,60"/><defs><linearGradient id="jgrad" x1="0" x2="1"><stop offset="0" stop-color="#c9a96e"/><stop offset=".5" stop-color="#ff6b4a"/><stop offset=".8" stop-color="#ff4f8b"/><stop offset="1" stop-color="#ffc857"/></linearGradient><clipPath id="jrclip"><rect id="jrcr" x="0" y="0" width="0" height="120"/></clipPath></defs><path class="done" id="jrdone" clip-path="url(#jrclip)" d="M0,60 C150,46 300,74 500,60 S850,46 1000,60"/></svg></div>
         <div class="stop"><div class="pt"></div><span class="code">STOP 01 · UGANDA AVIATION SCHOOL</span><h3>Aviation & <em>cabin crew</em></h3><p>Where it began: aviation training and cabin crew studies, learning the craft, the safety and the service that make a flight.</p><span class="chip">Education</span></div>
         <div class="stop"><div class="pt"></div><span class="code">STOP 02 · MAKERERE UNIVERSITY BUSINESS SCHOOL</span><h3>Travel & <em>tourism</em></h3><p>The business side of travel: how journeys are planned, sold and experienced, studied at one of East Africa's leading business schools.</p><span class="chip">Education</span></div>
         <div class="stop"><div class="pt"></div><span class="code">STOP 03 · HGR</span><h3>Air ticketing <em>agent</em></h3><p>Hands-on in the industry: booking, ticketing and getting travellers where they need to be, with practical experience across travel and aviation.</p><span class="chip">Experience</span></div>
@@ -360,11 +453,11 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
       <p>An upcoming fragrance retail business, focused on making carefully selected fragrances accessible to its clientele. Chosen with a traveller's nose for the world's best.</p>
       <div class="status"><i></i>Preparing for its official launch</div>
       <div class="notes"><span>Carefully selected</span><span>Accessible luxury</span><span>Kampala</span></div>
-      <form class="wl" id="wl" onsubmit="return false"><input type="email" required placeholder="Your email for launch day"><button class="pill gold" type="submit">Join the waitlist</button></form>
+      <form class="wl" id="wl" onsubmit="return false"><input type="email" id="wlmail" placeholder="Your email for launch day"><button class="pill gold hold" type="button" id="holdbtn"><span class="fill" id="holdfill"></span><span id="holdtxt">Hold to join</span></button></form>
       <p class="wl-ok" id="wlok">You're on the list. You'll hear first when Ayo Luxury Scents launches.</p>
     </div>
     <div class="bottle-wrap" id="bwrap">
-      <div class="halo"></div>
+      <div class="iris"></div><div class="halo"></div>
       <div class="bottle" id="bottle">
         <svg viewBox="0 0 200 300" aria-hidden="true">
           <defs>
@@ -395,13 +488,13 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
   </div>
   <div class="cabin">
     <div class="row" id="grow">
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/navy.jpg" width="1268" height="1560" alt="Sheilah in a navy suit and leopard top" loading="lazy"></div></div><figcaption class="cap"><b>Navy & leopard</b><span>Business class</span></figcaption></figure>
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/plum.jpg" width="878" height="1560" alt="Sheilah in a plum satin dress" loading="lazy"></div></div><figcaption class="cap"><b>Plum satin</b><span>Evening departure</span></figcaption></figure>
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/white.jpg" width="1064" height="1559" alt="Sheilah in a white ruffled blouse" loading="lazy"></div></div><figcaption class="cap"><b>White & houndstooth</b><span>The boardroom</span></figcaption></figure>
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/corridor.jpg" width="978" height="1560" alt="Sheilah in a black velvet dress in a marble corridor" loading="lazy"></div></div><figcaption class="cap"><b>Black velvet</b><span>Arrivals hall</span></figcaption></figure>
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/desk.jpg" width="1320" height="1312" alt="Sheilah at a desk with a laptop" loading="lazy"></div></div><figcaption class="cap"><b>At the desk</b><span>The founder</span></figcaption></figure>
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/portrait.jpg" width="1188" height="1560" alt="Close-up portrait of Sheilah" loading="lazy"></div></div><figcaption class="cap"><b>Close-up</b><span>On the way</span></figcaption></figure>
-      <figure><div class="win"><div class="pane"><div class="shade"></div><img src="img/inflight.jpg" width="1186" height="1560" alt="Sheilah on board a flight" loading="lazy"></div></div><figcaption class="cap"><b>In flight</b><span>Seat 1A</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/navy.jpg" width="1268" height="1560" alt="Sheilah in a navy suit and leopard top" loading="lazy"></div></div><figcaption class="cap"><b>Navy & leopard</b><span>Business class</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/plum.jpg" width="878" height="1560" alt="Sheilah in a plum satin dress" loading="lazy"></div></div><figcaption class="cap"><b>Plum satin</b><span>Evening departure</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/white.jpg" width="1064" height="1559" alt="Sheilah in a white ruffled blouse" loading="lazy"></div></div><figcaption class="cap"><b>White & houndstooth</b><span>The boardroom</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/corridor.jpg" width="978" height="1560" alt="Sheilah in a black velvet dress in a marble corridor" loading="lazy"></div></div><figcaption class="cap"><b>Black velvet</b><span>Arrivals hall</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/desk.jpg" width="1320" height="1312" alt="Sheilah at a desk with a laptop" loading="lazy"></div></div><figcaption class="cap"><b>At the desk</b><span>The founder</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/portrait.jpg" width="1188" height="1560" alt="Close-up portrait of Sheilah" loading="lazy"></div></div><figcaption class="cap"><b>Close-up</b><span>On the way</span></figcaption></figure>
+      <figure><div class="win"><div class="pane"><div class="glare"></div><div class="shade"></div><img src="img/inflight.jpg" width="1186" height="1560" alt="Sheilah on board a flight" loading="lazy"></div></div><figcaption class="cap"><b>In flight</b><span>Seat 1A</span></figcaption></figure>
     </div>
   </div>
   <p class="hint mono"><span class="dsk-only">Scroll to fly past · hover to lift a shade</span></p>
@@ -409,6 +502,7 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
 
 <!-- ============ CONNECT ============ -->
 <section id="connect">
+  <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div><div class="blob b3" aria-hidden="true"></div>
   <div class="wrap ct-grid">
     <div>
       <p class="mono">Connect</p>
@@ -432,6 +526,8 @@ footer { background: #0a101c; color: rgba(247,242,234,.6); padding: 70px 0 90px;
   <div class="wrap ft-row"><span>© 2026 Sheilah Ayo · Kampala, Uganda</span><a href="https://www.instagram.com/sheilah_ayo/" target="_blank" rel="noopener">Instagram</a><span>Concept by <a href="https://www.instagram.com/_revisual" target="_blank" rel="noopener">@_revisual</a></span></div>
 </footer>
 
+<svg class="pc" id="pc" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+<canvas id="trail" aria-hidden="true"></canvas><canvas id="burst" aria-hidden="true"></canvas>
 <div class="concept"><b>Concept preview</b> for @sheilah_ayo · by @_revisual</div>
 
 <script src="js/gsap.min.js"></script>
@@ -498,7 +594,8 @@ function heroIn(delay) {
     .to("#hwin .shade", { scaleY: 0, duration: 1.6, ease: "expo.inOut" }, 0.6)
     .from(".h-sub, .h-meta > *, .h-cta > *", { y: 24, opacity: 0, duration: 1, stagger: 0.07, ease: "expo.out" }, 0.5)
     .from("nav.top", { y: -24, opacity: 0, duration: 0.9 }, 0.6)
-    .from(".h-tag", { x: -30, opacity: 0, duration: 0.9, ease: "expo.out" }, 1.4);
+    .from(".h-tag", { x: -30, opacity: 0, duration: 0.9, ease: "expo.out" }, 1.4)
+    .call(() => { if (!reduce) nameFx(); }, null, 0);
 }
 
 /* ---------- scroll stories ---------- */
@@ -509,7 +606,8 @@ function scrolly() {
   // hero window parallax
   gsap.to("#hwin .pane img", { yPercent: -10, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
   // boarding pass lands
-  gsap.fromTo("#pass", { rotation: -8, y: 60 }, { rotation: mobile ? -1 : -2, y: 0, ease: "none", scrollTrigger: { trigger: "#about", start: "top bottom", end: "center center", scrub: true } });
+  // the pass prints out of the kiosk slot, with a little printer judder
+  gsap.fromTo("#pass", { yPercent: -102 }, { yPercent: 0, ease: "steps(26)", scrollTrigger: { trigger: ".kiosk", start: "top 85%", end: "top 25%", scrub: 0.4 } });
   // journey: fly along the route
   const done = $("#jrdone"), L = done.getTotalLength();
   if (!mobile) {
@@ -556,6 +654,90 @@ function scrolly() {
   gsap.from(".ft-name", { yPercent: 40, opacity: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: "footer", start: "top 90%" } });
 }
 
+/* ================= WOW LAYER ================= */
+/* her name, assembled from particles in sunrise colours */
+function nameFx() {
+  const h = $(".h-name"), cv = document.createElement("canvas"); cv.id = "namefx"; h.appendChild(cv);
+  const ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+  let P = [], W = 0, H = 0, mx = -999, my = -999, run = true, t0 = performance.now();
+  const build = () => {
+    const r = h.getBoundingClientRect(); W = Math.ceil(r.width + 40); H = Math.ceil(r.height + 20);
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; cv.style.left = "0px"; cv.style.top = "0px";
+    const off = document.createElement("canvas"); off.width = W; off.height = H; const o = off.getContext("2d");
+    $$(".h-name .ln > span").forEach((sp) => { const cs = getComputedStyle(sp), ln = sp.parentElement;
+      o.font = `${cs.fontStyle} 500 ${cs.fontSize} ${cs.fontFamily}`; o.textBaseline = "alphabetic"; o.fillStyle = "#000"; o.strokeStyle = "#000"; o.lineWidth = Math.max(2, parseFloat(cs.fontSize) / 60); o.lineJoin = "round";
+      const m = o.measureText(sp.textContent), left = ln.offsetLeft + sp.offsetLeft + parseFloat(cs.paddingLeft), top = ln.offsetTop, hgt = sp.offsetHeight;
+      const by = top + (hgt - m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 + m.actualBoundingBoxAscent; o.fillText(sp.textContent, left, by); o.strokeText(sp.textContent, left, by); });
+    const d = o.getImageData(0, 0, W, H).data, step = W > 700 ? 3 : 2.5, old = P; P = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[((y | 0) * W + (x | 0)) * 4 + 3] > 128) {
+      const q = old[P.length]; P.push({ tx: x, ty: y, x: q ? q.x : Math.random() * W * 1.6 - W * 0.3, y: q ? q.y : Math.random() * H * 2.4 - H * 0.7, vx: 0, vy: 0, c: x / W }); }
+    h.classList.add("fx");
+  };
+  const col = (u, a) => { const st = [[255,200,87],[255,107,74],[255,79,139],[123,77,255],[45,40,80]]; const s2 = Math.min(st.length - 1.001, u * (st.length - 1)), i = Math.floor(s2), f = s2 - i, A = st[i], B = st[i + 1];
+    return `rgba(${A[0] + (B[0] - A[0]) * f | 0},${A[1] + (B[1] - A[1]) * f | 0},${A[2] + (B[2] - A[2]) * f | 0},${a})`; };
+  const step0 = innerWidth > 700 ? 2.4 : 2;
+  const draw = () => { requestAnimationFrame(draw); if (!run) return;
+    const tt = (performance.now() - t0) / 1000; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const r = cv.getBoundingClientRect(), lx = mx - r.left, ly = my - r.top, R = 90;
+    for (const p of P) { let fx = (p.tx - p.x) * 0.06, fy = (p.ty - p.y) * 0.06; const dx = p.x - lx, dy = p.y - ly, dd = dx * dx + dy * dy;
+      if (dd < R * R) { const f = (1 - Math.sqrt(dd) / R) * 7; fx += dx / (Math.sqrt(dd) + 0.1) * f; fy += dy / (Math.sqrt(dd) + 0.1) * f; }
+      p.vx = (p.vx + fx) * 0.78; p.vy = (p.vy + fy) * 0.78; p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = col((p.c + Math.sin(tt * 0.6 + p.ty * 0.02) * 0.08 + 1) % 1, 0.95); ctx.fillRect(p.x, p.y, step0, step0); } };
+  build(); draw(); addEventListener("resize", () => { clearTimeout(nameFx.t); nameFx.t = setTimeout(build, 200); });
+  addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  new IntersectionObserver((es) => (run = es[0].isIntersecting)).observe(h);
+}
+/* clouds drift across the sky; glare follows the cursor; tags bob */
+function heroLife() {
+  $$("#hero .cloud").forEach((c, i) => { const s2 = +c.dataset.s; gsap.to(c, { x: innerWidth + 600, duration: 60 / s2, ease: "none", repeat: -1, delay: -i * 14 }); });
+  $$(".pclouds i").forEach((c, i) => gsap.fromTo(c, { x: "-90%", y: `${20 + i * 25}%` }, { x: "160%", duration: 9 + i * 4, ease: "none", repeat: -1, delay: -i * 3 }));
+  $$(".tag").forEach((t, i) => gsap.to(t, { y: i % 2 ? 10 : -10, rotation: i % 2 ? 3 : -3, duration: 2.4 + i * 0.4, yoyo: true, repeat: -1, ease: "sine.inOut" }));
+  gsap.from(".tag", { scale: 0, opacity: 0, duration: 0.9, stagger: 0.12, ease: "back.out(2)", delay: 2.2 });
+  if (!mobile) addEventListener("pointermove", (e) => { const w = $("#hwin"), r = w.getBoundingClientRect(); w.style.setProperty("--gx", ((e.clientX - r.left) / r.width * 100) + "%"); w.style.setProperty("--gy", ((e.clientY - r.top) / r.height * 100) + "%");
+    const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5; gsap.to("#hwin", { rotationY: nx * 8, rotationX: -ny * 6, duration: 1, ease: "power3.out", transformPerspective: 900 }); }, { passive: true });
+}
+/* plane cursor with a vapour trail */
+function planeCursor() {
+  if (mobile || matchMedia("(hover: none)").matches) return;
+  const pc = $("#pc"), cv = $("#trail"), ctx = cv.getContext("2d"); let pts = [], x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, ang = 0;
+  const size = () => { cv.width = innerWidth; cv.height = innerHeight; }; size(); addEventListener("resize", size);
+  addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+  gsap.ticker.add(() => { const dx = tx - x, dy = ty - y; x += dx * 0.22; y += dy * 0.22; if (Math.abs(dx) + Math.abs(dy) > 1) ang += ((Math.atan2(dy, dx) * 57.3 + 90) - ang + 540) % 360 - 180 > 0 ? Math.min(8, ((Math.atan2(dy, dx) * 57.3 + 90) - ang + 540) % 360 - 180) : Math.max(-8, ((Math.atan2(dy, dx) * 57.3 + 90) - ang + 540) % 360 - 180);
+    pc.style.transform = `translate3d(${x}px,${y}px,0) rotate(${ang}deg)`;
+    pts.push({ x, y, a: 1 }); if (pts.length > 40) pts.shift(); ctx.clearRect(0, 0, cv.width, cv.height);
+    for (let i = 1; i < pts.length; i++) { const p0 = pts[i - 1], p1 = pts[i]; p1.a *= 0.96; ctx.strokeStyle = `rgba(255,79,139,${(i / pts.length) * 0.35})`; ctx.lineWidth = (i / pts.length) * 3; ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke(); } });
+}
+/* destination band reacts to scroll speed */
+function band() {
+  const el = $("#band"); el.innerHTML += el.innerHTML + el.innerHTML; let x = 0, v = 0;
+  if (lenis) lenis.on("scroll", (e) => { v = e.velocity || 0; });
+  gsap.ticker.add(() => { x -= 1.2 + Math.abs(v) * 0.35; const w = el.scrollWidth / 3; if (-x > w) x += w; el.style.transform = `translate3d(${x}px,0,0) skewX(${Math.max(-12, Math.min(12, -v * 0.4))}deg)`; v *= 0.92; });
+}
+/* journey sky: night to sunrise as her career rises */
+function journeySky() {
+  const st = $("#stars"); for (let i = 0; i < 70; i++) { const s2 = document.createElement("i"); s2.style.left = Math.random() * 100 + "%"; s2.style.top = Math.random() * 70 + "%"; s2.style.animationDelay = Math.random() * 3 + "s"; s2.style.opacity = 0.3 + Math.random() * 0.7; st.appendChild(s2); }
+  const sec = $("#journey"), c1 = { t: "#0e1626", b: "#16213a" };
+  const tw = gsap.to(c1, { t: "#2a1f52", b: "#c4486a", ease: "none", onUpdate: () => { sec.style.setProperty("--jtop", c1.t); sec.style.setProperty("--jbot", c1.b); }, paused: true });
+  ScrollTrigger.create({ trigger: "#journey", start: "top top", end: () => "+=" + Math.max(innerHeight, ($("#jrtrack").scrollWidth - innerWidth) * 1.1), scrub: true, onUpdate: (s2) => { tw.progress(s2.progress); $("#stars").style.opacity = 1 - s2.progress * 0.9; gsap.set("#sunrise", { opacity: Math.min(0.8, s2.progress), y: -s2.progress * innerHeight * 0.3 }); } });
+}
+/* hold-to-join with a particle burst */
+function holdJoin() {
+  const b = $("#holdbtn"), fill = $("#holdfill"), cv = $("#burst"), ctx = cv.getContext("2d"); let tw = null, done = false;
+  const go = () => { if (done) return; tw = gsap.to(fill, { scaleX: 1, duration: 1.2, ease: "none", onComplete: pop }); };
+  const stop = () => { if (done) return; tw && tw.kill(); gsap.to(fill, { scaleX: 0, duration: 0.4 }); };
+  const pop = () => { done = true; $("#holdtxt").textContent = "You're on the list ✦"; $("#wlok").style.display = "block";
+    cv.width = innerWidth; cv.height = innerHeight; const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const C = ["#ffc857", "#ff6b4a", "#ff4f8b", "#7b4dff", "#e6cf9f", "#ffffff"], ps = Array.from({ length: 140 }, () => { const a = Math.random() * 6.283, v = 3 + Math.random() * 9; return { x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: 2 + Math.random() * 4, c: C[Math.random() * C.length | 0], l: 1 }; });
+    const f = () => { ctx.clearRect(0, 0, cv.width, cv.height); let alive = 0; for (const p of ps) { p.vy += 0.22; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.l -= 0.012; if (p.l > 0) { alive++; ctx.globalAlpha = p.l; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); } } ctx.globalAlpha = 1; if (alive) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height); }; f();
+    gsap.fromTo("#bottle", { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "elastic.out(1,.4)" }); };
+  b.addEventListener("pointerdown", go); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, stop));
+  b.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); go(); } }); b.addEventListener("keyup", stop);
+}
+/* gallery windows tilt toward the cursor */
+function tilt() { if (mobile) return; $$("#grow .win").forEach((w) => { w.addEventListener("pointermove", (e) => { const r = w.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5; w.style.transform = `perspective(800px) rotateY(${nx * 14}deg) rotateX(${-ny * 10}deg) translateY(-8px)`; w.style.setProperty("--gx", (nx + 0.5) * 100 + "%"); w.style.setProperty("--gy", (ny + 0.5) * 100 + "%"); }); w.addEventListener("pointerleave", () => (w.style.transform = "")); }); }
+/* connect blobs drift */
+function blobs() { $$(".blob").forEach((b, i) => gsap.to(b, { x: i % 2 ? -120 : 140, y: i % 2 ? 80 : -60, scale: 1.15, duration: 9 + i * 3, yoyo: true, repeat: -1, ease: "sine.inOut" })); }
+
 /* ---------- forms ---------- */
 $("#wl").addEventListener("submit", () => { $("#wlok").style.display = "block"; gsap.from("#wlok", { y: 10, opacity: 0, duration: 0.6 }); });
 $("#ctf").addEventListener("submit", () => { $("#sent").style.display = "block"; gsap.from("#sent", { y: 10, opacity: 0, duration: 0.6 }); });
@@ -563,7 +745,11 @@ $("#ctf").addEventListener("submit", () => { $("#sent").style.display = "block";
 /* keep scroll animations in sync if the page height changes */
 if ("ResizeObserver" in window) { let lastH = 0, rt = 0; new ResizeObserver(() => { const h = document.documentElement.scrollHeight; if (Math.abs(h - lastH) < 4) return; lastH = h; clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 150); }).observe(document.body); }
 
-Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]).then(() => { scrolly(); board(); });
+Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1500))]).then(() => {
+  scrolly(); board();
+  if (!reduce) { heroLife(); planeCursor(); band(); journeySky(); tilt(); blobs(); }
+  holdJoin();
+});
 </script>
 </body>
 </html>
