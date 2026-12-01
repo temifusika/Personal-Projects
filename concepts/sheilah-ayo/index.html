@@ -291,11 +291,12 @@ footer .arcwrap { position: absolute; left: 50%; bottom: -118vh; width: 160vh; h
 @media (max-width: 900px) { .ft-name { font-size: 21vw; } .ft-row { justify-content: center; text-align: center; } .ft-row nav { justify-content: center; } }
 
 /* ============ CURSOR ============ */
-.cur { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; mix-blend-mode: difference; }
-.cur .dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; }
-.cur .ring2 { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1px solid #fff; display: grid; place-items: center; transition: width .4s var(--out), height .4s var(--out), margin .4s var(--out), background .3s; }
-.cur .ring2 b { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: #000; opacity: 0; transition: opacity .3s; }
-.cur.big .ring2 { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #fff; }
+.cur { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; }
+.cur .dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--em); box-shadow: 0 0 10px rgba(255,106,61,.8); transition: opacity .3s; }
+.cur .ring2 { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1px solid rgba(238,246,249,.55); display: grid; place-items: center; transition: width .4s var(--out), height .4s var(--out), margin .4s var(--out), background .3s; }
+.cur .ring2 b { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: #fff; opacity: 0; transition: opacity .3s; }
+.cur.big .ring2 { width: 76px; height: 76px; margin: -38px 0 0 -38px; background: linear-gradient(135deg, #ff9a6a, #ff5a2e); border-color: transparent; box-shadow: 0 12px 30px -8px rgba(255,90,46,.7); }
+.cur.big .dot { opacity: 0; }
 .cur.big .ring2 b { opacity: 1; }
 @media (hover: none), (max-width: 900px) { .cur { display: none; } #moments { cursor: auto; } }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .lit .w { opacity: 1; } .zm-txt { opacity: 1; } #zoom { height: auto; } .zm-stage { position: relative; } }
