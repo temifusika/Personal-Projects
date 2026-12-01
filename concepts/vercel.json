@@ -7,7 +7,7 @@
       "continue": true
     },
     {
-      "src": "/(.*)",
+      "src": "/((?!api/).*)",
       "has": [{ "type": "host", "value": "(?:www\\.)?sheilahayo\\.com" }],
       "dest": "/sheilah-ayo/$1"
     }

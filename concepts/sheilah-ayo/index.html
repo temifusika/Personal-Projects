@@ -592,7 +592,7 @@ function scents() {
     const em = ($("#wlmail").value || "").trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { gsap.to(fill, { scaleX: 0, duration: 0.4 }); $("#wlok").textContent = "Add your email first, then hold the button."; $("#wlok").style.display = "block"; $("#wlmail").focus(); return; }
     done = true; $("#holdtxt").textContent = "Joining…"; $("#wlok").style.display = "none";
-    sendForm({ subject: "New Ayo Luxury Scents waitlist sign-up", from_name: "sheilahayo.com waitlist", email: em, message: "Please add me to the Ayo Luxury Scents launch waitlist." })
+    sendForm({ kind: "waitlist", subject: "New Ayo Luxury Scents waitlist sign-up", from_name: "sheilahayo.com waitlist", email: em, message: "Please add me to the Ayo Luxury Scents launch waitlist." })
       .then(() => { $("#holdtxt").textContent = "You're on the list ✦"; $("#wlok").textContent = "Thank you. You'll be among the first to know when Ayo Luxury Scents launches."; $("#wlok").style.display = "block"; })
       .catch(() => { done = false; gsap.to(fill, { scaleX: 0, duration: 0.4 }); $("#holdtxt").textContent = "Hold to join the waitlist"; $("#wlok").textContent = "That didn't go through. Please try again, or email me@sheilahayo.com."; $("#wlok").style.display = "block"; });
     cv.width = innerWidth; cv.height = innerHeight; const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -724,7 +724,13 @@ const TPL = {
 })();
 
 /* ---------- forms deliver straight to me@sheilahayo.com via Web3Forms ---------- */
+// branded emails via the site's own /api/enquiry (Resend); falls back to Web3Forms if that's unavailable
 function sendForm(data) {
+  return fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+    .then((r) => { if (!r.ok) throw new Error("api " + r.status); return r.json(); })
+    .catch(() => sendWeb3(data));
+}
+function sendWeb3(data) {
   return fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: "3605e41d-5e6e-40a7-a570-3a36a3558602", ...data }) })
     .then((r) => r.json()).then((j) => { if (!j.success) throw new Error(j.message || "failed"); return j; });
 }
@@ -734,8 +740,8 @@ $("#ctf").addEventListener("submit", (e) => {
   if (!f.reportValidity()) return;
   const t = (document.querySelector('#ctf input[name="t"]:checked') || {}).value || "Enquiry", n = $("#ctname").value.trim(), m = $("#ctmail").value.trim(), b = $("#ctmsg").value.trim();
   btn.disabled = true; btn.textContent = "Sending…"; out.style.display = "none";
-  sendForm({ subject: `${t} enquiry from ${n} (sheilahayo.com)`, from_name: "sheilahayo.com", name: n, email: m, enquiry_type: t, message: b, botcheck: $("#ctbot").checked })
-    .then(() => { f.reset(); btn.textContent = "Sent ✓"; out.textContent = "Thank you. Your enquiry is with Sheilah, and she'll reply to you by email."; out.style.display = "block"; setTimeout(() => { btn.disabled = false; btn.textContent = "Send enquiry →"; }, 4000); })
+  sendForm({ kind: "enquiry", subject: `${t} enquiry from ${n} (sheilahayo.com)`, from_name: "sheilahayo.com", name: n, email: m, enquiry_type: t, message: b, botcheck: $("#ctbot").checked })
+    .then(() => { f.reset(); btn.textContent = "Sent ✓"; out.textContent = "Thank you. Your enquiry is with Sheilah, and a confirmation is on its way to your inbox."; out.style.display = "block"; setTimeout(() => { btn.disabled = false; btn.textContent = "Send enquiry →"; }, 4000); })
     .catch(() => { btn.disabled = false; btn.textContent = "Send enquiry →"; out.innerHTML = 'That didn\'t go through. Please try again, or email <a href="mailto:me@sheilahayo.com" style="text-decoration:underline">me@sheilahayo.com</a>.'; out.style.display = "block"; });
 });
 
