@@ -378,7 +378,7 @@ footer .arcwrap { position: absolute; left: 50%; bottom: -118vh; width: 160vh; h
       <div class="status"><i></i>Preparing for its official launch</div>
       <div class="notes"><span>Carefully selected</span><span>Accessible luxury</span><span>Kampala</span></div>
       <form class="wl" id="wl" onsubmit="return false"><input type="email" id="wlmail" placeholder="Your email for launch day" aria-label="Your email"><button class="btn hold" type="button" id="holdbtn"><span class="fill" id="holdfill"></span><span id="holdtxt">Hold to join the waitlist</span></button></form>
-      <p class="wl-ok" id="wlok">Your email app will open: send it and you're on the list for launch day.</p>
+      <p class="wl-ok" id="wlok" role="status"></p>
     </div>
     <div class="bwrap" id="bwrap">
       <div class="iris"></div><div class="orbit"><i></i></div>
@@ -445,9 +445,10 @@ footer .arcwrap { position: absolute; left: 50%; bottom: -118vh; width: 160vh; h
       <h3>Send an enquiry</h3>
       <div class="types"><label><input type="radio" name="t" value="Collaboration" checked><span>Collaboration</span></label><label><input type="radio" name="t" value="Business"><span>Business</span></label><label><input type="radio" name="t" value="Ayo Luxury Scents"><span>Ayo Luxury Scents</span></label><label><input type="radio" name="t" value="Networking"><span>Networking</span></label></div>
       <input type="text" id="ctname" required placeholder="Your name" aria-label="Your name"><input type="email" id="ctmail" required placeholder="Email" aria-label="Email">
-      <textarea id="ctmsg" placeholder="Tell Sheilah a little about it" aria-label="Message"></textarea>
-      <button class="btn" type="submit">Send enquiry →</button>
-      <p class="sent" id="sent">Your email app should now open with the enquiry ready to send to me@sheilahayo.com.</p>
+      <textarea id="ctmsg" required placeholder="Tell Sheilah a little about it" aria-label="Message"></textarea>
+      <input type="checkbox" name="botcheck" id="ctbot" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="btn" type="submit" id="ctbtn">Send enquiry →</button>
+      <p class="sent" id="sent" role="status"></p>
     </form>
   </div>
 </section>
@@ -587,11 +588,17 @@ function scents() {
   const b = $("#holdbtn"), fill = $("#holdfill"), cv = $("#burst"), ctx = cv.getContext("2d"); let tw = null, done = false;
   const go = (e) => { e && e.preventDefault(); if (done) return; tw = gsap.to(fill, { scaleX: 1, duration: 1.1, ease: "none", onComplete: pop }); };
   const stop = () => { if (done) return; tw && tw.kill(); gsap.to(fill, { scaleX: 0, duration: 0.4 }); };
-  const pop = () => { done = true; $("#holdtxt").textContent = "Almost there ✦"; $("#wlok").style.display = "block";
+  const pop = () => {
+    const em = ($("#wlmail").value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { gsap.to(fill, { scaleX: 0, duration: 0.4 }); $("#wlok").textContent = "Add your email first, then hold the button."; $("#wlok").style.display = "block"; $("#wlmail").focus(); return; }
+    done = true; $("#holdtxt").textContent = "Joining…"; $("#wlok").style.display = "none";
+    sendForm({ subject: "New Ayo Luxury Scents waitlist sign-up", from_name: "sheilahayo.com waitlist", email: em, message: "Please add me to the Ayo Luxury Scents launch waitlist." })
+      .then(() => { $("#holdtxt").textContent = "You're on the list ✦"; $("#wlok").textContent = "Thank you. You'll be among the first to know when Ayo Luxury Scents launches."; $("#wlok").style.display = "block"; })
+      .catch(() => { done = false; gsap.to(fill, { scaleX: 0, duration: 0.4 }); $("#holdtxt").textContent = "Hold to join the waitlist"; $("#wlok").textContent = "That didn't go through. Please try again, or email me@sheilahayo.com."; $("#wlok").style.display = "block"; });
     cv.width = innerWidth; cv.height = innerHeight; const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const C = ["#ffd2bd", "#62cee4", "#ff7a45", "#eef6f9", "#ff6a3d", "#9fdcec"], ps = Array.from({ length: 150 }, () => { const a = Math.random() * 6.283, v = 3 + Math.random() * 9; return { x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: 2 + Math.random() * 4, c: C[Math.random() * C.length | 0], l: 1 }; });
     const f = () => { ctx.clearRect(0, 0, cv.width, cv.height); let alive = 0; for (const p of ps) { p.vy += 0.22; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.l -= 0.012; if (p.l > 0) { alive++; ctx.globalAlpha = p.l; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); } } ctx.globalAlpha = 1; if (alive) requestAnimationFrame(f); else ctx.clearRect(0, 0, cv.width, cv.height); }; f();
-    setTimeout(() => { const em = ($("#wlmail").value || "").trim(); location.href = `mailto:me@sheilahayo.com?subject=${encodeURIComponent("Ayo Luxury Scents launch waitlist")}&body=${encodeURIComponent("Please add me to the Ayo Luxury Scents launch waitlist." + (em ? "\n\n" + em : ""))}`; }, 900); };
+  };
   b.addEventListener("pointerdown", go); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, stop));
   b.addEventListener("contextmenu", (e) => e.preventDefault());
   b.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !e.repeat) go(e); }); b.addEventListener("keyup", stop);
@@ -698,11 +705,20 @@ function reveals() {
   gsap.fromTo("footer .arcwrap", { y: "30vh" }, { y: 0, ease: "none", scrollTrigger: { trigger: "footer", start: "top bottom", end: "bottom bottom", scrub: true } });
 }
 
-/* ---------- enquiry form opens an email to Sheilah ---------- */
-$("#ctf").addEventListener("submit", () => {
+/* ---------- forms deliver straight to me@sheilahayo.com via Web3Forms ---------- */
+function sendForm(data) {
+  return fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ access_key: "3605e41d-5e6e-40a7-a570-3a36a3558602", ...data }) })
+    .then((r) => r.json()).then((j) => { if (!j.success) throw new Error(j.message || "failed"); return j; });
+}
+$("#ctf").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = $("#ctf"), btn = $("#ctbtn"), out = $("#sent");
+  if (!f.reportValidity()) return;
   const t = (document.querySelector('#ctf input[name="t"]:checked') || {}).value || "Enquiry", n = $("#ctname").value.trim(), m = $("#ctmail").value.trim(), b = $("#ctmsg").value.trim();
-  location.href = `mailto:me@sheilahayo.com?subject=${encodeURIComponent(t + " enquiry from " + n)}&body=${encodeURIComponent(`${b}\n\n— ${n}\n${m}`)}`;
-  $("#sent").style.display = "block";
+  btn.disabled = true; btn.textContent = "Sending…"; out.style.display = "none";
+  sendForm({ subject: `${t} enquiry from ${n} (sheilahayo.com)`, from_name: "sheilahayo.com", name: n, email: m, enquiry_type: t, message: b, botcheck: $("#ctbot").checked })
+    .then(() => { f.reset(); btn.textContent = "Sent ✓"; out.textContent = "Thank you. Your enquiry is with Sheilah, and she'll reply to you by email."; out.style.display = "block"; setTimeout(() => { btn.disabled = false; btn.textContent = "Send enquiry →"; }, 4000); })
+    .catch(() => { btn.disabled = false; btn.textContent = "Send enquiry →"; out.innerHTML = 'That didn\'t go through. Please try again, or email <a href="mailto:me@sheilahayo.com" style="text-decoration:underline">me@sheilahayo.com</a>.'; out.style.display = "block"; });
 });
 
 addEventListener("load", () => ScrollTrigger.refresh());
