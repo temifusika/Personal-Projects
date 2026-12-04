@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.sheilahayo.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.sheilahayo.com/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/lounge.jpg</image:loc><image:title>Sheilah Ayo, laughing in an aircraft cabin</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/navy.jpg</image:loc><image:title>Sheilah Ayo in a navy suit and leopard-print top</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/crew.jpg</image:loc><image:title>Sheilah Ayo in cabin crew uniform holding her Airline Cabin Crew certificate</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/white.jpg</image:loc><image:title>Sheilah Ayo in a white ruffled blouse</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/olive.jpg</image:loc><image:title>Sheilah Ayo in an olive dress on a terrace</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/plum.jpg</image:loc><image:title>Sheilah Ayo in a plum satin top</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/milano.jpg</image:loc><image:title>Sheilah Ayo in braids and gold hoops</image:title></image:image>
+    <image:image><image:loc>https://www.sheilahayo.com/img/hd/corridor.jpg</image:loc><image:title>Sheilah Ayo in a black velvet dress</image:title></image:image>
+  </url>
 </urlset>
